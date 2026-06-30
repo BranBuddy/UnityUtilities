@@ -61,6 +61,8 @@ public class ShopMenu : MonoBehaviour
 
     public void ChangeItemDescription(string desc)
     {
+        Debug.Log("Changing Description");
+
         itemDescription.text = "";
 
         itemDescription.text = desc;

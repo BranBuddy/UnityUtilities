@@ -41,16 +41,21 @@ public class DialougePlayerResponse
     public bool endConversation = false;
 
     [SerializeField]
-    public ButtonEvents[] buttonEvents;
+    public UnityEvent[] buttonEvents;
+
+    public void InvokeAllEvents()
+    {
+        foreach (UnityEvent buttonEvent in buttonEvents)
+        {
+            if (buttonEvent != null)
+            {
+                buttonEvent.Invoke();
+            }
+        }
+    }
 
 }
 
-[System.Serializable]
-public class ButtonEvents
-{
-    public UnityEvent buttonEvent;
-    internal string eventName = "fuck";
-}
 
 public class DialougeTreeSO : MonoBehaviour
 {

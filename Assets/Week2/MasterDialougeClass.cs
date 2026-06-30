@@ -307,7 +307,6 @@ public class MasterDialougeClass : MonoBehaviour
 
             if (buttonComponent != null)
             {
-                AssignOnClickEventForResponseButtons(currentNode.responses[i], buttonComponent); 
                 AssignOnClickEvents(buttonComponent); 
             }
             else
@@ -316,7 +315,9 @@ public class MasterDialougeClass : MonoBehaviour
             }
 
             makeButton.name = "Response_" + i; 
-            responseButtons.Add(makeButton); 
+            responseButtons.Add(makeButton);
+
+            AssignOnClickEventForResponseButtons(currentNode.responses[i], buttonComponent);  
         }
     }
 
@@ -470,20 +471,18 @@ public class MasterDialougeClass : MonoBehaviour
 
     private void AssignOnClickEventForResponseButtons(DialougePlayerResponse response, Button button)
     {
+        Debug.Log($"Assigning events for response: {response.text}");
 
-        foreach (ButtonEvents buttonEvent in response.buttonEvents) 
-        { 
-            ButtonEvents currentEventData = buttonEvent;
-            
-            if(currentEventData.buttonEvent.GetPersistentEventCount() == 0)
+        foreach (UnityEvent buttonEvent in response.buttonEvents)
+        {
+            if (buttonEvent == null)
             {
-                Debug.LogWarning($"[Dialogue System] Button '{button.name}' was assigned an event, but the event has 0 functions hooked up in the inspector!");
+                Debug.LogWarning($"Button event for response '{response.text}' is null. Skipping assignment.");
+                continue;
+
             }
 
-            button.onClick.AddListener(() => {
-                Debug.Log($"[Dialogue System] Button physically clicked! Invoking event now...");
-                currentEventData.buttonEvent.Invoke(); 
-            }); 
+            button.onClick.AddListener(response.InvokeAllEvents);
         }
     }
 
