@@ -38,6 +38,8 @@ public class PlayerInteractState : PlayerBaseState
         
         Ctx.PlayerInteract.InputBusyCoroutine = Ctx.PlayerInteract.StartCoroutine(StartInputBusy(Ctx.PlayerInteract.InputBusyDelay));
 
+        Ctx.PlayerInteract.CurrentInteractable = null;
+
     }
 
     public override void ExitState()

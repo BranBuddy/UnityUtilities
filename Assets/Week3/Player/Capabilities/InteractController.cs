@@ -17,12 +17,13 @@ public class InteractController : MasterInputClass
     private bool isInteractPressed;    
     private InteractionTextHolder interactionTextHolder;
 
-    public InteractableMasterClass CurrentInteractable {get {return currentInteractable;}}
+    public InteractableMasterClass CurrentInteractable {get {return currentInteractable;} set {currentInteractable = value;}}
     public float InputBusyDelay {get {return inputBusyDelay;}}
     public Coroutine InputBusyCoroutine {get {return inputBusyCoroutine;} set {inputBusyCoroutine = value;}}
     public bool CanInteract {get {return canInteract;} set {canInteract = value;}}
     public InteractionTextHolder InteractionTextHolder {get {return interactionTextHolder; }}
     public bool IsInteractPressed {get {return isInteractPressed; } set {isInteractPressed = value;}}
+
 
     public override void Awake()
     {
@@ -58,7 +59,11 @@ public class InteractController : MasterInputClass
     {
         if (other.TryGetComponent<InteractableMasterClass>(out var interactable))
         {
+            if (!interactable.interactable)
+                return;
+
             currentInteractable = interactable;
+            
             interactionTextHolder.ActivateInteractText(currentInteractable.interactText);
         }
     }
@@ -67,6 +72,9 @@ public class InteractController : MasterInputClass
     {
         if (other.TryGetComponent<InteractableMasterClass>(out var interactable))
         {
+            if (!interactable.interactable)
+                return;
+
             currentInteractable = interactable;
             interactionTextHolder.ActivateInteractText(currentInteractable.interactText);
         }   
